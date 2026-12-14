@@ -24,6 +24,8 @@ from .types.chatwoot_webhook_payload_sender import ChatwootWebhookPayloadSender
 from .types.get_chatwoot_channel_status_response import GetChatwootChannelStatusResponse
 from .types.get_discord_channel_status_response import GetDiscordChannelStatusResponse
 from .types.get_line_channel_status_response import GetLineChannelStatusResponse
+from .types.get_manychat_channel_status_response import GetManychatChannelStatusResponse
+from .types.manychat_webhook_payload_subscriber_id import ManychatWebhookPayloadSubscriberId
 from .types.verify_facebook_webhook_request_hub_mode import VerifyFacebookWebhookRequestHubMode
 from .types.verify_whats_app_webhook_request_hub_mode import VerifyWhatsAppWebhookRequestHubMode
 from pydantic import ValidationError
@@ -185,6 +187,156 @@ class RawChannelsClient:
                 "content-type": "application/json",
                 "X-Chatwoot-Signature": str(chatwoot_signature) if chatwoot_signature is not None else None,
                 "X-Chatwoot-Timestamp": str(chatwoot_timestamp) if chatwoot_timestamp is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return HttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_manychat_channel_status(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[GetManychatChannelStatusResponse]:
+        """
+        Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+
+        Parameters
+        ----------
+        id : str
+            The channel id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetManychatChannelStatusResponse]
+            Channel status
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"channels/{encode_path_param(id)}/manychat",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetManychatChannelStatusResponse,
+                    parse_obj_as(
+                        type_=GetManychatChannelStatusResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def receive_manychat_webhook(
+        self,
+        channel_id: str,
+        *,
+        manychat_webhook_secret: typing.Optional[str] = None,
+        subscriber_id: typing.Optional[ManychatWebhookPayloadSubscriberId] = OMIT,
+        last_input_text: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[None]:
+        """
+        Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+
+        Parameters
+        ----------
+        channel_id : str
+            The channel id
+
+        manychat_webhook_secret : typing.Optional[str]
+            Shared secret from the channel's Webhook Secret field. Required whenever that field is set, including when the URL already has an api_key.
+
+        subscriber_id : typing.Optional[ManychatWebhookPayloadSubscriberId]
+            Manychat subscriber id. The Agent stores this as the contact.
+
+        last_input_text : typing.Optional[str]
+            The contact's latest message. Empty text is ignored.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[None]
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"channels/{encode_path_param(channel_id)}/manychat",
+            method="POST",
+            json={
+                "subscriber_id": convert_and_respect_annotation_metadata(
+                    object_=subscriber_id, annotation=ManychatWebhookPayloadSubscriberId, direction="write"
+                ),
+                "last_input_text": last_input_text,
+            },
+            headers={
+                "content-type": "application/json",
+                "X-Manychat-Webhook-Secret": str(manychat_webhook_secret)
+                if manychat_webhook_secret is not None
+                else None,
             },
             request_options=request_options,
             omit=OMIT,
@@ -1163,6 +1315,156 @@ class AsyncRawChannelsClient:
                 "content-type": "application/json",
                 "X-Chatwoot-Signature": str(chatwoot_signature) if chatwoot_signature is not None else None,
                 "X-Chatwoot-Timestamp": str(chatwoot_timestamp) if chatwoot_timestamp is not None else None,
+            },
+            request_options=request_options,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                return AsyncHttpResponse(response=_response, data=None)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 503:
+                raise ServiceUnavailableError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_manychat_channel_status(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[GetManychatChannelStatusResponse]:
+        """
+        Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+
+        Parameters
+        ----------
+        id : str
+            The channel id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetManychatChannelStatusResponse]
+            Channel status
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"channels/{encode_path_param(id)}/manychat",
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetManychatChannelStatusResponse,
+                    parse_obj_as(
+                        type_=GetManychatChannelStatusResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 404:
+                raise NotFoundError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def receive_manychat_webhook(
+        self,
+        channel_id: str,
+        *,
+        manychat_webhook_secret: typing.Optional[str] = None,
+        subscriber_id: typing.Optional[ManychatWebhookPayloadSubscriberId] = OMIT,
+        last_input_text: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[None]:
+        """
+        Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+
+        Parameters
+        ----------
+        channel_id : str
+            The channel id
+
+        manychat_webhook_secret : typing.Optional[str]
+            Shared secret from the channel's Webhook Secret field. Required whenever that field is set, including when the URL already has an api_key.
+
+        subscriber_id : typing.Optional[ManychatWebhookPayloadSubscriberId]
+            Manychat subscriber id. The Agent stores this as the contact.
+
+        last_input_text : typing.Optional[str]
+            The contact's latest message. Empty text is ignored.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[None]
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"channels/{encode_path_param(channel_id)}/manychat",
+            method="POST",
+            json={
+                "subscriber_id": convert_and_respect_annotation_metadata(
+                    object_=subscriber_id, annotation=ManychatWebhookPayloadSubscriberId, direction="write"
+                ),
+                "last_input_text": last_input_text,
+            },
+            headers={
+                "content-type": "application/json",
+                "X-Manychat-Webhook-Secret": str(manychat_webhook_secret)
+                if manychat_webhook_secret is not None
+                else None,
             },
             request_options=request_options,
             omit=OMIT,

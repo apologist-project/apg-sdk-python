@@ -1,16 +1,12 @@
 # ApologistAi Python Library
 
-[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=https%3A%2F%2Fgithub.com%2Fapologist-project%2Fapg-sdk-python)
+[![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=ApologistAi%2FPython)
 [![pypi](https://img.shields.io/pypi/v/apologist)](https://pypi.python.org/pypi/apologist)
 
 The ApologistAi Python library provides convenient access to the ApologistAi APIs from Python.
 
 ## Table of Contents
 
-- [Install](#install)
-- [Quickstart](#quickstart)
-- [Documentation](#documentation)
-- [License](#license)
 - [Installation](#installation)
 - [Reference](#reference)
 - [Usage](#usage)
@@ -24,34 +20,6 @@ The ApologistAi Python library provides convenient access to the ApologistAi API
   - [Custom Client](#custom-client)
 - [Contributing](#contributing)
 
-## Install
-
-```bash
-pip install apologist
-```
-
-## Quickstart
-
-```python
-import os
-from apologist import ApologistAgentClient
-
-client = ApologistAgentClient(
-    domain="YOUR_AGENT_HOST",
-    api_key=os.environ["APOLOGIST_API_KEY"],
-)
-```
-
-## Documentation
-
-- Product docs: https://docs.apologist.ai
-- API reference: https://docs.apologist.ai/agent-api/api-reference
-- Source: https://github.com/apologist-project/apg-sdk-python
-
-## License
-
-See the repository for license details.
-
 ## Installation
 
 ```sh
@@ -60,7 +28,7 @@ pip install apologist
 
 ## Reference
 
-A full reference for this library is available [here](https://github.com/apologist-project/apg-sdk-python/blob/HEAD/./reference.md).
+A full reference for this library is available [here](./reference.md).
 
 ## Usage
 

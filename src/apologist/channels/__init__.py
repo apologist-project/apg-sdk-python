@@ -14,6 +14,8 @@ if typing.TYPE_CHECKING:
         GetChatwootChannelStatusResponse,
         GetDiscordChannelStatusResponse,
         GetLineChannelStatusResponse,
+        GetManychatChannelStatusResponse,
+        ManychatWebhookPayloadSubscriberId,
         VerifyFacebookWebhookRequestHubMode,
         VerifyWhatsAppWebhookRequestHubMode,
     )
@@ -25,6 +27,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetChatwootChannelStatusResponse": ".types",
     "GetDiscordChannelStatusResponse": ".types",
     "GetLineChannelStatusResponse": ".types",
+    "GetManychatChannelStatusResponse": ".types",
+    "ManychatWebhookPayloadSubscriberId": ".types",
     "VerifyFacebookWebhookRequestHubMode": ".types",
     "VerifyWhatsAppWebhookRequestHubMode": ".types",
 }
@@ -59,6 +63,8 @@ __all__ = [
     "GetChatwootChannelStatusResponse",
     "GetDiscordChannelStatusResponse",
     "GetLineChannelStatusResponse",
+    "GetManychatChannelStatusResponse",
+    "ManychatWebhookPayloadSubscriberId",
     "VerifyFacebookWebhookRequestHubMode",
     "VerifyWhatsAppWebhookRequestHubMode",
 ]

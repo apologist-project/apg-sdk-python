@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .anonymize_completion_response import AnonymizeCompletionResponse
     from .chat_completion_request_logprobs import ChatCompletionRequestLogprobs
     from .chat_completion_request_metadata import ChatCompletionRequestMetadata
+    from .chat_completion_request_metadata_language import ChatCompletionRequestMetadataLanguage
     from .chat_completion_request_reasoning_effort import ChatCompletionRequestReasoningEffort
     from .chat_completion_request_response_format import ChatCompletionRequestResponseFormat
     from .chat_completion_request_response_format_json_schema import ChatCompletionRequestResponseFormatJsonSchema
@@ -23,6 +24,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AnonymizeCompletionResponse": ".anonymize_completion_response",
     "ChatCompletionRequestLogprobs": ".chat_completion_request_logprobs",
     "ChatCompletionRequestMetadata": ".chat_completion_request_metadata",
+    "ChatCompletionRequestMetadataLanguage": ".chat_completion_request_metadata_language",
     "ChatCompletionRequestReasoningEffort": ".chat_completion_request_reasoning_effort",
     "ChatCompletionRequestResponseFormat": ".chat_completion_request_response_format",
     "ChatCompletionRequestResponseFormatJsonSchema": ".chat_completion_request_response_format_json_schema",
@@ -61,6 +63,7 @@ __all__ = [
     "AnonymizeCompletionResponse",
     "ChatCompletionRequestLogprobs",
     "ChatCompletionRequestMetadata",
+    "ChatCompletionRequestMetadataLanguage",
     "ChatCompletionRequestReasoningEffort",
     "ChatCompletionRequestResponseFormat",
     "ChatCompletionRequestResponseFormatJsonSchema",
