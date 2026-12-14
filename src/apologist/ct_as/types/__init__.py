@@ -6,8 +6,12 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .cta_match_request_language import CtaMatchRequestLanguage
     from .match_ctas_response import MatchCtasResponse
-_dynamic_imports: typing.Dict[str, str] = {"MatchCtasResponse": ".match_ctas_response"}
+_dynamic_imports: typing.Dict[str, str] = {
+    "CtaMatchRequestLanguage": ".cta_match_request_language",
+    "MatchCtasResponse": ".match_ctas_response",
+}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -31,4 +35,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["MatchCtasResponse"]
+__all__ = ["CtaMatchRequestLanguage", "MatchCtasResponse"]

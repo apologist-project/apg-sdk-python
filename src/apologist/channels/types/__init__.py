@@ -13,6 +13,8 @@ if typing.TYPE_CHECKING:
     from .get_chatwoot_channel_status_response import GetChatwootChannelStatusResponse
     from .get_discord_channel_status_response import GetDiscordChannelStatusResponse
     from .get_line_channel_status_response import GetLineChannelStatusResponse
+    from .get_manychat_channel_status_response import GetManychatChannelStatusResponse
+    from .manychat_webhook_payload_subscriber_id import ManychatWebhookPayloadSubscriberId
     from .verify_facebook_webhook_request_hub_mode import VerifyFacebookWebhookRequestHubMode
     from .verify_whats_app_webhook_request_hub_mode import VerifyWhatsAppWebhookRequestHubMode
 _dynamic_imports: typing.Dict[str, str] = {
@@ -23,6 +25,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetChatwootChannelStatusResponse": ".get_chatwoot_channel_status_response",
     "GetDiscordChannelStatusResponse": ".get_discord_channel_status_response",
     "GetLineChannelStatusResponse": ".get_line_channel_status_response",
+    "GetManychatChannelStatusResponse": ".get_manychat_channel_status_response",
+    "ManychatWebhookPayloadSubscriberId": ".manychat_webhook_payload_subscriber_id",
     "VerifyFacebookWebhookRequestHubMode": ".verify_facebook_webhook_request_hub_mode",
     "VerifyWhatsAppWebhookRequestHubMode": ".verify_whats_app_webhook_request_hub_mode",
 }
@@ -57,6 +61,8 @@ __all__ = [
     "GetChatwootChannelStatusResponse",
     "GetDiscordChannelStatusResponse",
     "GetLineChannelStatusResponse",
+    "GetManychatChannelStatusResponse",
+    "ManychatWebhookPayloadSubscriberId",
     "VerifyFacebookWebhookRequestHubMode",
     "VerifyWhatsAppWebhookRequestHubMode",
 ]

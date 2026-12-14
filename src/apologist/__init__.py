@@ -63,6 +63,8 @@ if typing.TYPE_CHECKING:
         GetChatwootChannelStatusResponse,
         GetDiscordChannelStatusResponse,
         GetLineChannelStatusResponse,
+        GetManychatChannelStatusResponse,
+        ManychatWebhookPayloadSubscriberId,
         VerifyFacebookWebhookRequestHubMode,
         VerifyWhatsAppWebhookRequestHubMode,
     )
@@ -70,6 +72,7 @@ if typing.TYPE_CHECKING:
         AnonymizeCompletionResponse,
         ChatCompletionRequestLogprobs,
         ChatCompletionRequestMetadata,
+        ChatCompletionRequestMetadataLanguage,
         ChatCompletionRequestReasoningEffort,
         ChatCompletionRequestResponseFormat,
         ChatCompletionRequestResponseFormatJsonSchema,
@@ -88,8 +91,8 @@ if typing.TYPE_CHECKING:
         PauseConversationResponse,
         ResumeConversationResponse,
     )
-    from .corpus import CorpusSearchRequestFilters, SearchCorpusResponse
-    from .ct_as import MatchCtasResponse
+    from .corpus import CorpusSearchRequestFilters, CorpusSearchRequestFiltersLanguagesItem, SearchCorpusResponse
+    from .ct_as import CtaMatchRequestLanguage, MatchCtasResponse
     from .environment import ApologistAgentClientEnvironment
     from .evaluators import (
         EvaluateContentResponse,
@@ -125,6 +128,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BenchmarkRunRequestVerbosity": ".benchmarks",
     "ChatCompletionRequestLogprobs": ".chat",
     "ChatCompletionRequestMetadata": ".chat",
+    "ChatCompletionRequestMetadataLanguage": ".chat",
     "ChatCompletionRequestReasoningEffort": ".chat",
     "ChatCompletionRequestResponseFormat": ".chat",
     "ChatCompletionRequestResponseFormatJsonSchema": ".chat",
@@ -147,6 +151,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CompletionRedactResponseMode": ".types",
     "Conversation": ".types",
     "CorpusSearchRequestFilters": ".corpus",
+    "CorpusSearchRequestFiltersLanguagesItem": ".corpus",
+    "CtaMatchRequestLanguage": ".ct_as",
     "DefaultAioHttpClient": "._default_clients",
     "DefaultAsyncHttpxClient": "._default_clients",
     "Error": ".types",
@@ -163,6 +169,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetDiscordChannelStatusResponse": ".channels",
     "GetEvaluationResponse": ".evaluators",
     "GetLineChannelStatusResponse": ".channels",
+    "GetManychatChannelStatusResponse": ".channels",
     "GetSharedMessagesResponse": ".shares",
     "GetUserResponse": ".users",
     "InternalServerError": ".errors",
@@ -172,6 +179,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ListEvaluationsResponse": ".evaluators",
     "ListUserFlagsResponse": ".users",
     "ListUsersResponse": ".users",
+    "ManychatWebhookPayloadSubscriberId": ".channels",
     "MatchCtasResponse": ".ct_as",
     "NotFoundError": ".errors",
     "PauseAgentResponse": ".agent",
@@ -252,6 +260,7 @@ __all__ = [
     "BenchmarkRunRequestVerbosity",
     "ChatCompletionRequestLogprobs",
     "ChatCompletionRequestMetadata",
+    "ChatCompletionRequestMetadataLanguage",
     "ChatCompletionRequestReasoningEffort",
     "ChatCompletionRequestResponseFormat",
     "ChatCompletionRequestResponseFormatJsonSchema",
@@ -274,6 +283,8 @@ __all__ = [
     "CompletionRedactResponseMode",
     "Conversation",
     "CorpusSearchRequestFilters",
+    "CorpusSearchRequestFiltersLanguagesItem",
+    "CtaMatchRequestLanguage",
     "DefaultAioHttpClient",
     "DefaultAsyncHttpxClient",
     "Error",
@@ -290,6 +301,7 @@ __all__ = [
     "GetDiscordChannelStatusResponse",
     "GetEvaluationResponse",
     "GetLineChannelStatusResponse",
+    "GetManychatChannelStatusResponse",
     "GetSharedMessagesResponse",
     "GetUserResponse",
     "InternalServerError",
@@ -299,6 +311,7 @@ __all__ = [
     "ListEvaluationsResponse",
     "ListUserFlagsResponse",
     "ListUsersResponse",
+    "ManychatWebhookPayloadSubscriberId",
     "MatchCtasResponse",
     "NotFoundError",
     "PauseAgentResponse",

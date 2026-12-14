@@ -12,6 +12,8 @@ from .types.chatwoot_webhook_payload_sender import ChatwootWebhookPayloadSender
 from .types.get_chatwoot_channel_status_response import GetChatwootChannelStatusResponse
 from .types.get_discord_channel_status_response import GetDiscordChannelStatusResponse
 from .types.get_line_channel_status_response import GetLineChannelStatusResponse
+from .types.get_manychat_channel_status_response import GetManychatChannelStatusResponse
+from .types.manychat_webhook_payload_subscriber_id import ManychatWebhookPayloadSubscriberId
 from .types.verify_facebook_webhook_request_hub_mode import VerifyFacebookWebhookRequestHubMode
 from .types.verify_whats_app_webhook_request_hub_mode import VerifyWhatsAppWebhookRequestHubMode
 
@@ -199,6 +201,95 @@ class ChannelsClient:
             conversation=conversation,
             status=status,
             meta=meta,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def get_manychat_channel_status(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetManychatChannelStatusResponse:
+        """
+        Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+
+        Parameters
+        ----------
+        id : str
+            The channel id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetManychatChannelStatusResponse
+            Channel status
+
+        Examples
+        --------
+        from apologist import ApologistAgentClient
+
+        client = ApologistAgentClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.channels.get_manychat_channel_status(
+            id="id",
+        )
+        """
+        _response = self._raw_client.get_manychat_channel_status(id, request_options=request_options)
+        return _response.data
+
+    def receive_manychat_webhook(
+        self,
+        channel_id: str,
+        *,
+        manychat_webhook_secret: typing.Optional[str] = None,
+        subscriber_id: typing.Optional[ManychatWebhookPayloadSubscriberId] = OMIT,
+        last_input_text: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+
+        Parameters
+        ----------
+        channel_id : str
+            The channel id
+
+        manychat_webhook_secret : typing.Optional[str]
+            Shared secret from the channel's Webhook Secret field. Required whenever that field is set, including when the URL already has an api_key.
+
+        subscriber_id : typing.Optional[ManychatWebhookPayloadSubscriberId]
+            Manychat subscriber id. The Agent stores this as the contact.
+
+        last_input_text : typing.Optional[str]
+            The contact's latest message. Empty text is ignored.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        from apologist import ApologistAgentClient
+
+        client = ApologistAgentClient(
+            api_key="YOUR_API_KEY",
+        )
+        client.channels.receive_manychat_webhook(
+            channel_id="91",
+            manychat_webhook_secret="manychat-webhook-secret",
+            subscriber_id=123456789,
+            last_input_text="Hello from Manychat",
+        )
+        """
+        _response = self._raw_client.receive_manychat_webhook(
+            channel_id,
+            manychat_webhook_secret=manychat_webhook_secret,
+            subscriber_id=subscriber_id,
+            last_input_text=last_input_text,
             request_options=request_options,
         )
         return _response.data
@@ -859,6 +950,111 @@ class AsyncChannelsClient:
             conversation=conversation,
             status=status,
             meta=meta,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def get_manychat_channel_status(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetManychatChannelStatusResponse:
+        """
+        Returns the status of the Manychat channel. Used as a lightweight health/verification endpoint.
+
+        Parameters
+        ----------
+        id : str
+            The channel id
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetManychatChannelStatusResponse
+            Channel status
+
+        Examples
+        --------
+        import asyncio
+
+        from apologist import AsyncApologistAgentClient
+
+        client = AsyncApologistAgentClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.channels.get_manychat_channel_status(
+                id="id",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_manychat_channel_status(id, request_options=request_options)
+        return _response.data
+
+    async def receive_manychat_webhook(
+        self,
+        channel_id: str,
+        *,
+        manychat_webhook_secret: typing.Optional[str] = None,
+        subscriber_id: typing.Optional[ManychatWebhookPayloadSubscriberId] = OMIT,
+        last_input_text: typing.Optional[str] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> None:
+        """
+        Receives a Manychat External Request for the channel. Manychat owns the contact on Instagram, Messenger, WhatsApp, or Telegram. This Agent replies with Manychat sendContent. Requests are verified with `X-Manychat-Webhook-Secret` when a webhook secret is configured. Otherwise the webhook URL must include an `api_key`. The route acknowledges immediately and processes the message asynchronously. Empty text is ignored.
+
+        Parameters
+        ----------
+        channel_id : str
+            The channel id
+
+        manychat_webhook_secret : typing.Optional[str]
+            Shared secret from the channel's Webhook Secret field. Required whenever that field is set, including when the URL already has an api_key.
+
+        subscriber_id : typing.Optional[ManychatWebhookPayloadSubscriberId]
+            Manychat subscriber id. The Agent stores this as the contact.
+
+        last_input_text : typing.Optional[str]
+            The contact's latest message. Empty text is ignored.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        None
+
+        Examples
+        --------
+        import asyncio
+
+        from apologist import AsyncApologistAgentClient
+
+        client = AsyncApologistAgentClient(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.channels.receive_manychat_webhook(
+                channel_id="91",
+                manychat_webhook_secret="manychat-webhook-secret",
+                subscriber_id=123456789,
+                last_input_text="Hello from Manychat",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.receive_manychat_webhook(
+            channel_id,
+            manychat_webhook_secret=manychat_webhook_secret,
+            subscriber_id=subscriber_id,
+            last_input_text=last_input_text,
             request_options=request_options,
         )
         return _response.data
