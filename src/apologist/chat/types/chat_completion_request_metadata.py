@@ -4,14 +4,15 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .chat_completion_request_metadata_language import ChatCompletionRequestMetadataLanguage
 
 
 class ChatCompletionRequestMetadata(UniversalBaseModel):
     anonymous: typing.Optional[bool] = None
     conversation: typing.Optional[str] = None
-    language: typing.Optional[str] = pydantic.Field(default=None)
+    language: typing.Optional[ChatCompletionRequestMetadataLanguage] = pydantic.Field(default=None)
     """
-    ISO language code for this turn, or `auto` to detect from the prompt.
+    A 2-letter code, a 3-letter code, a locale, `auto`, or a language id. A numeric string is a code. The response language is the 3-letter code.
     """
 
     max_memories: typing.Optional[int] = None
@@ -25,6 +26,11 @@ class ChatCompletionRequestMetadata(UniversalBaseModel):
     """
 
     shared_prompt: typing.Optional[int] = None
+    responder_id: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Optional visitor-selected responder. Null and omitted values leave routing unchanged. Any other value is used only when that responder has an active, user-selectable routing rule on this agent. Otherwise the request is rejected with "The supplied metadata.responder_id is invalid."
+    """
+
     translation: typing.Optional[str] = None
     variables: typing.Optional[typing.Dict[str, typing.Optional[str]]] = pydantic.Field(default=None)
     """

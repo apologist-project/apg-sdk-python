@@ -95,6 +95,7 @@ class ChatClient:
         favorited : typing.Optional[str]
 
         language : typing.Optional[str]
+            A 2-letter code, a 3-letter code, or a locale. Matched as the stored tag.
 
         liked : typing.Optional[str]
 
@@ -173,6 +174,7 @@ class ChatClient:
         top_logprobs: typing.Optional[int] = OMIT,
         max_completion_tokens: typing.Optional[int] = OMIT,
         max_tokens: typing.Optional[int] = OMIT,
+        num_sources: typing.Optional[int] = OMIT,
         messages: typing.Optional[typing.Sequence[ChatMessage]] = OMIT,
         metadata: typing.Optional[ChatCompletionRequestMetadata] = OMIT,
         modalities: typing.Optional[typing.Sequence[typing.Any]] = OMIT,
@@ -226,6 +228,9 @@ class ChatClient:
             Output-token cap for this request. An API key may set this above the agent's Max Output Tokens. The value cannot exceed the model's maximum. Requests without an API key keep the agent's Max Output Tokens.
 
         max_tokens : typing.Optional[int]
+
+        num_sources : typing.Optional[int]
+            Retrieval-source cap for this request. Replaces the responder's Max Sources. 0 includes no sources, including sources carried forward from earlier turns. Omit this field to keep the responder setting.
 
         messages : typing.Optional[typing.Sequence[ChatMessage]]
             Chat messages in OpenAI format. Required when `prompt` is omitted.
@@ -306,6 +311,7 @@ class ChatClient:
             top_logprobs=top_logprobs,
             max_completion_tokens=max_completion_tokens,
             max_tokens=max_tokens,
+            num_sources=num_sources,
             messages=messages,
             metadata=metadata,
             modalities=modalities,
@@ -660,6 +666,7 @@ class AsyncChatClient:
         favorited : typing.Optional[str]
 
         language : typing.Optional[str]
+            A 2-letter code, a 3-letter code, or a locale. Matched as the stored tag.
 
         liked : typing.Optional[str]
 
@@ -746,6 +753,7 @@ class AsyncChatClient:
         top_logprobs: typing.Optional[int] = OMIT,
         max_completion_tokens: typing.Optional[int] = OMIT,
         max_tokens: typing.Optional[int] = OMIT,
+        num_sources: typing.Optional[int] = OMIT,
         messages: typing.Optional[typing.Sequence[ChatMessage]] = OMIT,
         metadata: typing.Optional[ChatCompletionRequestMetadata] = OMIT,
         modalities: typing.Optional[typing.Sequence[typing.Any]] = OMIT,
@@ -799,6 +807,9 @@ class AsyncChatClient:
             Output-token cap for this request. An API key may set this above the agent's Max Output Tokens. The value cannot exceed the model's maximum. Requests without an API key keep the agent's Max Output Tokens.
 
         max_tokens : typing.Optional[int]
+
+        num_sources : typing.Optional[int]
+            Retrieval-source cap for this request. Replaces the responder's Max Sources. 0 includes no sources, including sources carried forward from earlier turns. Omit this field to keep the responder setting.
 
         messages : typing.Optional[typing.Sequence[ChatMessage]]
             Chat messages in OpenAI format. Required when `prompt` is omitted.
@@ -887,6 +898,7 @@ class AsyncChatClient:
             top_logprobs=top_logprobs,
             max_completion_tokens=max_completion_tokens,
             max_tokens=max_tokens,
+            num_sources=num_sources,
             messages=messages,
             metadata=metadata,
             modalities=modalities,

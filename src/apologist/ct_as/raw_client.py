@@ -18,6 +18,7 @@ from ..errors.unprocessable_entity_error import UnprocessableEntityError
 from ..types.chat_message import ChatMessage
 from ..types.error import Error
 from ..types.success_response import SuccessResponse
+from .types.cta_match_request_language import CtaMatchRequestLanguage
 from .types.match_ctas_response import MatchCtasResponse
 from pydantic import ValidationError
 
@@ -35,7 +36,7 @@ class RawCtAsClient:
         conversation: typing.Optional[str] = OMIT,
         client: typing.Optional[str] = OMIT,
         device: typing.Optional[str] = OMIT,
-        language: typing.Optional[str] = OMIT,
+        language: typing.Optional[CtaMatchRequestLanguage] = OMIT,
         limit: typing.Optional[int] = OMIT,
         messages: typing.Optional[typing.Sequence[ChatMessage]] = OMIT,
         session: typing.Optional[str] = OMIT,
@@ -54,8 +55,8 @@ class RawCtAsClient:
 
         device : typing.Optional[str]
 
-        language : typing.Optional[str]
-            ISO language code, or `auto` to detect from the prompt.
+        language : typing.Optional[CtaMatchRequestLanguage]
+            Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
 
         limit : typing.Optional[int]
 
@@ -84,7 +85,9 @@ class RawCtAsClient:
                 "conversation": conversation,
                 "client": client,
                 "device": device,
-                "language": language,
+                "language": convert_and_respect_annotation_metadata(
+                    object_=language, annotation=typing.Optional[CtaMatchRequestLanguage], direction="write"
+                ),
                 "limit": limit,
                 "messages": convert_and_respect_annotation_metadata(
                     object_=messages, annotation=typing.Optional[typing.Sequence[ChatMessage]], direction="write"
@@ -258,7 +261,7 @@ class AsyncRawCtAsClient:
         conversation: typing.Optional[str] = OMIT,
         client: typing.Optional[str] = OMIT,
         device: typing.Optional[str] = OMIT,
-        language: typing.Optional[str] = OMIT,
+        language: typing.Optional[CtaMatchRequestLanguage] = OMIT,
         limit: typing.Optional[int] = OMIT,
         messages: typing.Optional[typing.Sequence[ChatMessage]] = OMIT,
         session: typing.Optional[str] = OMIT,
@@ -277,8 +280,8 @@ class AsyncRawCtAsClient:
 
         device : typing.Optional[str]
 
-        language : typing.Optional[str]
-            ISO language code, or `auto` to detect from the prompt.
+        language : typing.Optional[CtaMatchRequestLanguage]
+            Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
 
         limit : typing.Optional[int]
 
@@ -307,7 +310,9 @@ class AsyncRawCtAsClient:
                 "conversation": conversation,
                 "client": client,
                 "device": device,
-                "language": language,
+                "language": convert_and_respect_annotation_metadata(
+                    object_=language, annotation=typing.Optional[CtaMatchRequestLanguage], direction="write"
+                ),
                 "limit": limit,
                 "messages": convert_and_respect_annotation_metadata(
                     object_=messages, annotation=typing.Optional[typing.Sequence[ChatMessage]], direction="write"
