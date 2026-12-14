@@ -7,6 +7,7 @@ from ..core.request_options import RequestOptions
 from ..types.chat_message import ChatMessage
 from ..types.success_response import SuccessResponse
 from .raw_client import AsyncRawCtAsClient, RawCtAsClient
+from .types.cta_match_request_language import CtaMatchRequestLanguage
 from .types.match_ctas_response import MatchCtasResponse
 
 # this is used as the default value for optional parameters
@@ -34,7 +35,7 @@ class CtAsClient:
         conversation: typing.Optional[str] = OMIT,
         client: typing.Optional[str] = OMIT,
         device: typing.Optional[str] = OMIT,
-        language: typing.Optional[str] = OMIT,
+        language: typing.Optional[CtaMatchRequestLanguage] = OMIT,
         limit: typing.Optional[int] = OMIT,
         messages: typing.Optional[typing.Sequence[ChatMessage]] = OMIT,
         session: typing.Optional[str] = OMIT,
@@ -53,8 +54,8 @@ class CtAsClient:
 
         device : typing.Optional[str]
 
-        language : typing.Optional[str]
-            ISO language code, or `auto` to detect from the prompt.
+        language : typing.Optional[CtaMatchRequestLanguage]
+            Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
 
         limit : typing.Optional[int]
 
@@ -157,7 +158,7 @@ class AsyncCtAsClient:
         conversation: typing.Optional[str] = OMIT,
         client: typing.Optional[str] = OMIT,
         device: typing.Optional[str] = OMIT,
-        language: typing.Optional[str] = OMIT,
+        language: typing.Optional[CtaMatchRequestLanguage] = OMIT,
         limit: typing.Optional[int] = OMIT,
         messages: typing.Optional[typing.Sequence[ChatMessage]] = OMIT,
         session: typing.Optional[str] = OMIT,
@@ -176,8 +177,8 @@ class AsyncCtAsClient:
 
         device : typing.Optional[str]
 
-        language : typing.Optional[str]
-            ISO language code, or `auto` to detect from the prompt.
+        language : typing.Optional[CtaMatchRequestLanguage]
+            Language code, `auto` to detect from the prompt, or a language id. A numeric string is a code.
 
         limit : typing.Optional[int]
 

@@ -2,4 +2,6 @@
 
 import typing
 
-EvaluatorRequestReasoningEffort = typing.Union[typing.Literal["low", "medium", "high"], typing.Any]
+EvaluatorRequestReasoningEffort = typing.Union[
+    typing.Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"], typing.Any
+]
