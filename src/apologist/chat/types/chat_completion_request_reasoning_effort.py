@@ -2,4 +2,6 @@
 
 import typing
 
-ChatCompletionRequestReasoningEffort = typing.Union[typing.Literal["low", "medium", "high"], typing.Any]
+ChatCompletionRequestReasoningEffort = typing.Union[
+    typing.Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"], typing.Any
+]

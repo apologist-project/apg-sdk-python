@@ -2,4 +2,6 @@
 
 import typing
 
-BenchmarkRunRequestReasoningEffort = typing.Union[typing.Literal["low", "medium", "high"], typing.Any]
+BenchmarkRunRequestReasoningEffort = typing.Union[
+    typing.Literal["none", "minimal", "low", "medium", "high", "xhigh", "max"], typing.Any
+]

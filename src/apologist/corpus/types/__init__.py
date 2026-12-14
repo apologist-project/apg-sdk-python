@@ -7,9 +7,11 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .corpus_search_request_filters import CorpusSearchRequestFilters
+    from .corpus_search_request_filters_languages_item import CorpusSearchRequestFiltersLanguagesItem
     from .search_corpus_response import SearchCorpusResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "CorpusSearchRequestFilters": ".corpus_search_request_filters",
+    "CorpusSearchRequestFiltersLanguagesItem": ".corpus_search_request_filters_languages_item",
     "SearchCorpusResponse": ".search_corpus_response",
 }
 
@@ -35,4 +37,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["CorpusSearchRequestFilters", "SearchCorpusResponse"]
+__all__ = ["CorpusSearchRequestFilters", "CorpusSearchRequestFiltersLanguagesItem", "SearchCorpusResponse"]

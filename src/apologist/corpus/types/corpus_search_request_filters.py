@@ -4,13 +4,18 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .corpus_search_request_filters_languages_item import CorpusSearchRequestFiltersLanguagesItem
 
 
 class CorpusSearchRequestFilters(UniversalBaseModel):
     model: typing.Optional[str] = None
     ids: typing.Optional[typing.List[int]] = None
     types: typing.Optional[typing.List[str]] = None
-    languages: typing.Optional[typing.List[str]] = None
+    languages: typing.Optional[typing.List[CorpusSearchRequestFiltersLanguagesItem]] = pydantic.Field(default=None)
+    """
+    Language codes or language ids. A numeric string is a code.
+    """
+
     collection_ids: typing.Optional[typing.List[int]] = None
     contributor_ids: typing.Optional[typing.List[int]] = None
     category_ids: typing.Optional[typing.List[int]] = None
